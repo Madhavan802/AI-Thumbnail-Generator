@@ -14,14 +14,14 @@ export default function HeroSection() {
 
     return (
         <div className="relative flex flex-col items-center justify-center px-4 md:px-16 lg:px-24 xl:px-32">
-            <div className="absolute top-30 -z-10 left-1/4 size-72 bg-pink-600 blur-[300px]"></div>
-            <motion.a href="https://prebuiltui.com?utm_source=pixels" className="group flex items-center gap-2 rounded-full p-1 pr-3 mt-44 text-pink-100 bg-pink-200/15"
+            <div className="absolute top-30 -z-10 left-1/4 size-72 bg-emerald-300/70 blur-[300px]"></div>
+            <motion.a href="https://prebuiltui.com?utm_source=pixels" className="group flex items-center gap-2 rounded-full p-1 pr-3 mt-44 text-emerald-800 bg-emerald-50 border border-emerald-100"
                 initial={{ y: -20, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2, type: "spring", stiffness: 320, damping: 70, mass: 1 }}
             >
-                <span className="bg-pink-800 text-white text-xs px-3.5 py-1 rounded-full">
+                <span className="bg-emerald-600 text-white text-xs px-3.5 py-1 rounded-full">
                     NEW
                 </span>
                 <p className="flex items-center gap-1">
@@ -38,7 +38,7 @@ export default function HeroSection() {
                 AI Thumbnail Generator for your 
                 <span className="move-gradient px-3 rounded-xl text-nowrap">videos.</span>
             </motion.h1>
-            <motion.p className="text-base text-center text-slate-200 max-w-lg mt-6"
+            <motion.p className="text-base text-center text-slate-600 max-w-lg mt-6"
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
@@ -51,10 +51,10 @@ export default function HeroSection() {
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 320, damping: 70, mass: 1 }}
             >
-                <button onClick={()=>navigate('/generate')} className="bg-pink-600 hover:bg-pink-700 text-white rounded-full px-7 h-11">
+                <button onClick={()=>navigate('/generate')} className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-7 h-11 shadow-lg shadow-emerald-600/20">
                     Generate now
                 </button>
-                <button className="flex items-center gap-2 border border-pink-900 hover:bg-pink-950/50 transition rounded-full px-6 h-11">
+                <button className="flex items-center gap-2 border border-slate-300 hover:bg-white transition rounded-full px-6 h-11">
                     <VideoIcon strokeWidth={1} />
                     <span>See how it works</span>
                 </button>
@@ -68,7 +68,7 @@ export default function HeroSection() {
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.2, duration: 0.3 }}
                     >
-                        <CheckIcon className="size-5 text-pink-600" />
+                        <CheckIcon className="size-5 text-emerald-600" />
                         <span className="text-slate-400">{feature}</span>
                     </motion.p>
                 ))}

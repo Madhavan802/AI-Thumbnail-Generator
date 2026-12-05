@@ -5,7 +5,7 @@ export const ColorSchemeSelector = ({value,onChange} : {value:string;
 }) => {
   return (
     <div className="space-y-3">
-          <label htmlFor='block text-sm font-medium text-zinc-200'>
+          <label htmlFor='block text-sm font-medium text-slate-800'>
             Color Scheme
           </label>
 
@@ -13,7 +13,7 @@ export const ColorSchemeSelector = ({value,onChange} : {value:string;
                {colorSchemes.map((scheme)=>(
                 <button key={scheme.id}
                   onClick={()=>onChange(scheme.id)}
-                  className={`relative rounded-lg transition-all $ {value === scheme.id && 'ring-2 ring-pink-500'}`}
+                  className={`relative rounded-lg transition-all ${value === scheme.id ? 'ring-2 ring-emerald-500' : ''}`}
                    title={scheme.name}>
                     <div className='flex h-10 rounded-lg overflow-hidden'>
                       {scheme.colors.map((color,i)=>(
@@ -26,7 +26,7 @@ export const ColorSchemeSelector = ({value,onChange} : {value:string;
                )
             )}
           </div>
-          <p className='text-xs text-zinc-400'>Selected:{colorSchemes.find((s)=>s.id === value)?.name}
+          <p className='text-xs text-slate-500'>Selected:{colorSchemes.find((s)=>s.id === value)?.name}
 
           </p>
     </div>

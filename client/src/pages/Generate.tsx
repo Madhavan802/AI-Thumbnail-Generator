@@ -123,20 +123,20 @@ const Generate=()=>{
                     {/*LEFT PANEL */}
                     <div className={`space-y-6 ${id && 'pointer-events-none'}`}>
 
-                      <div className="p-6 rounded-2xl bg-white/8 border border-white/12 shadow-xl space-y-6">
+                      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-6">
                       
                         <div>
-                            <h2 className="text-xl font-bold text-zinc-100 mb-1">Create Your Thumbnail</h2>
-                            <p className="text-sm text-zinc-400">Describe your vision and let AI bring it to life</p>
+                            <h2 className="text-xl font-bold text-slate-900 mb-1">Create Your Thumbnail</h2>
+                            <p className="text-sm text-slate-500">Describe your vision and let AI bring it to life</p>
                         </div>
 
                         <div className="space-y-5">
                          {/*Title INPUT */}
                           <div className="space-y-2">
                             <label className="block text-sm font-medium">Title or Topic</label>
-                            <input type="text" value={title} onChange={(e)=>setTitle(e.target.value)} maxLength={100} placeholder="e.g.,10 Tips for Better sleep" className="w-full px-4 py-3 rounded-lg border border-white/12 bg-black/20 text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-pink-500"/>
+                            <input type="text" value={title} onChange={(e)=>setTitle(e.target.value)} maxLength={100} placeholder="e.g.,10 Tips for Better sleep" className="w-full px-4 py-3 rounded-lg border border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"/>
                             <div className="flex justify-end">
-                                <span className="text-xs text-zinc-400">{title.length}/100</span>
+                                <span className="text-xs text-slate-400">{title.length}/100</span>
                             </div>
                           </div>
 
@@ -160,19 +160,19 @@ const Generate=()=>{
                             <label className="block text-sm font-medium">
                               Additional Prompts
 
-                              <span className="text-zinc-400 text-xs">(optional)</span>
+                              <span className="text-slate-400 text-xs">(optional)</span>
                             </label>
                             <textarea value={additionalDetails} onChange={(e)=>setAdditionalDetails(e.target.value)}rows={3}  placeholder="Add any specific elements,mood,or style preference..."  className="w-full px-4 py-3 rounded-lg 
-                            border border-white/10 bg-white/6
-                            text-zinc-100
-                            placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-pink-500 resize-none"></textarea>
+                            border border-slate-200 bg-slate-50
+                            text-slate-900
+                            placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
                           </div>
                         </div>
 
                         {/* BUTTON */}
 
                         {!id && (
-                            <button onClick={handleGenerate} disabled={loading}  className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-linear-to-b from-pink-500 to-pink-600 hover:from-pink-700 disabled:cursor-not-allowed transition-colors">
+                            <button onClick={handleGenerate} disabled={loading}  className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-emerald-600 hover:bg-emerald-700 text-white disabled:cursor-not-allowed transition-colors">
                                 {loading ? 'Generating...': 'Generate Thumbnail'}
                             </button>
                         )}
@@ -182,8 +182,8 @@ const Generate=()=>{
                     </div>
                     {/*RIGHT PANEL*/}
                     <div>
-                         <div className="p-6 rounded-2xl bg-white/8 border border-white/10 shadow-xl">
-                             <h2 className="text-lg font-semibold text-zinc-100 mb-4">Preview</h2>
+                         <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl">
+                             <h2 className="text-lg font-semibold text-slate-900 mb-4">Preview</h2>
                              <PreviewPanel thumbnail={thumbnail} isLoading={loading} aspectRatio={aspectRatio} />
                          </div>
                     </div>
