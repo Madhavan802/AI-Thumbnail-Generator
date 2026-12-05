@@ -8,9 +8,9 @@ export const getUsersThumbnails=async(req:Request,res:Response)=>{
 
          const {userId}=req.session;
 
-         const thumbnail= await Thumbnail.find({userId}).sort({createdAt:-1})
+         const thumbnails= await Thumbnail.find({userId}).sort({createdAt:-1})
 
-         res.json({thumbnail})
+         res.json({thumbnails})
 
 
      }

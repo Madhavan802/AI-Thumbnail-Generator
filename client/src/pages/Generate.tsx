@@ -1,15 +1,22 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { colorSchemes, type ThumbnailStyle, type AspectRatio, type IThumbnail, dummyThumbnails } from "../assets/assets";
+import { useCallback, useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { colorSchemes, type ThumbnailStyle, type AspectRatio, type IThumbnail } from "../assets/assets";
 import { SoftBackdrop } from "../components/SoftBackdrop";
 import { AspectRatioSelector } from "../components/AspectRatioSelector";
 import { StyleSelector } from "../components/StyleSelector";
 import { ColorSchemeSelector } from "../components/ColorSchemeSelector";
 import { PreviewPanel } from "../components/previewPanel";
+import { useAuth } from "../context/AuthContext";
+import toast from "react-hot-toast";
+import api from "../configs/api";
 
 const Generate=()=>{
    
     const {id}=useParams();
+    const {pathname}=useLocation();
+    const navigate=useNavigate();
+    const {isLoggedIn}=useAuth();
+
     const [title,setTitle]=useState('')
     const [additionalDetails,setAdditionalDetails]=useState('')
 
@@ -27,28 +34,84 @@ const Generate=()=>{
     const [styleDropdownOpen,setStyleDropdownOpen]=useState(false)
   
     const handleGenerate=async()=>{
+        if(!isLoggedIn){
+            navigate('/login');
+            return;
+        }
+        if(!title.trim()){
+            toast.error('Title is required');
+            return;
+        }
+
+        setLoading(true);
+
+        const payload={
+            title: title.trim(),
+            prompt:additionalDetails.trim(),
+            style,
+            aspect_ratio:aspectRatio,
+            color_scheme:colorSchemeId,
+            text_overlay:true
+        };
+
+        try{
+            const {data}=await api.post('/api/thumbnail/generate',payload);
+
+            if(data.thumbnail){
+                navigate(`/generate/${data.thumbnail._id}`);
+                toast.success(data.message);
+            }
+        }catch(error){
+            const message = error && typeof error === 'object' && 'response' in error
+                ? (error as {response?: {data?: {message?: string}}}).response?.data?.message
+                : error instanceof Error ? error.message : 'Failed to generate thumbnail';
+            toast.error(message || 'Failed to generate thumbnail');
+            setLoading(false);
+        }
 
     }
     
-    const fetchThumbnail=async()=>{
-           if(id){
-            const thumbnail:any=dummyThumbnails.find((thumbnail)=>thumbnail._id === id);
-            setThumbnail(thumbnail);
-            setAdditionalDetails(thumbnail.user_prompt)
-            setTitle(thumbnail.title)
-            setColorSchemeId(thumbnail.color_scheme)
-            setAspectRatio(thumbnail.aspect_ratio)
-            setStyle(thumbnail.style)
-            setLoading(false)
+    const fetchThumbnail=useCallback(async()=>{
+           try{
+              const {data}=await api.get(`/api/user/thumbnail/${id}`);
+              const fetchedThumbnail=data?.thumbnail as IThumbnail | undefined;
+              setThumbnail(fetchedThumbnail ?? null);
+              setLoading(Boolean(fetchedThumbnail?.isGenerating));
+              setAdditionalDetails(fetchedThumbnail?.user_prompt ?? '');
+              setTitle(fetchedThumbnail?.title ?? '');
+              setColorSchemeId(fetchedThumbnail?.color_scheme ?? colorSchemes[0].id);
+              setAspectRatio(fetchedThumbnail?.aspect_ratio ?? '16:9');
+              setStyle(fetchedThumbnail?.style ?? 'Bold & Graphic');
+
+           }catch(error){
+               console.log(error);
+               setLoading(false);
+               const message = error && typeof error === 'object' && 'response' in error
+                   ? (error as {response?: {data?: {message?: string}}}).response?.data?.message
+                   : error instanceof Error ? error.message : 'Failed to load thumbnail';
+               toast.error(message || 'Failed to load thumbnail');
            }
-    }
+    },[id])
 
     useEffect(()=>{
-        if(id){
-          fetchThumbnail()
+        if(isLoggedIn && id){
+          void fetchThumbnail();
+        }
+        if(id && loading && isLoggedIn){
+             const interval=setInterval(()=>{
+              void fetchThumbnail();
+             },5000);
+             return ()=> clearInterval(interval);
         }
     }
-     ,[id])
+     ,[id, loading, isLoggedIn, fetchThumbnail])
+
+
+     useEffect(()=>{
+         if(!id && thumbnail){
+          setThumbnail(null)
+         }
+     },[pathname])
 
     return (
         <>
@@ -109,7 +172,7 @@ const Generate=()=>{
                         {/* BUTTON */}
 
                         {!id && (
-                            <button onClick={handleGenerate}  className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-linear-to-b from-pink-500 to-pink-600 hover:from-pink-700 disabled:cursor-not-allowed transition-colors">
+                            <button onClick={handleGenerate} disabled={loading}  className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-linear-to-b from-pink-500 to-pink-600 hover:from-pink-700 disabled:cursor-not-allowed transition-colors">
                                 {loading ? 'Generating...': 'Generate Thumbnail'}
                             </button>
                         )}
