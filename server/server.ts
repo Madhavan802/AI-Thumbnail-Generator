@@ -23,7 +23,7 @@ const app = express();
 
 // Middleware
 app.use(cors({
-    origin:['http://localhost:5173','http://localhost:3000'],
+    origin:['http://localhost:5173','http://localhost:3000','https://ai-thumbnail-generator-f3c5-six.vercel.app'],
     credentials:true
 }
 ))
